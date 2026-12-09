@@ -34,7 +34,8 @@ def _tuning_schema(values: dict[str, Any]) -> dict:
         return {
             vol.Required(key, default=values.get(key, default)): selector.NumberSelector(
                 selector.NumberSelectorConfig(
-                    min=lo, max=hi, step=stepv, mode=selector.NumberSelectorMode.BOX, unit_of_measurement=unit
+                    min=lo, max=hi, step=stepv, mode=selector.NumberSelectorMode.BOX,
+                    **({"unit_of_measurement": unit} if unit else {}),
                 )
             )
         }
