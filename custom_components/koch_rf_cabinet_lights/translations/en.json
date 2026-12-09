@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Koch cabinet light",
+        "description": "Pick a radio_frequency transmitter (any hardware). A Broadlink remote entity also works, via its legacy send_command path. Remote ID is bytes 1-2 of the remote's frame, e.g. 87 2C.",
+        "data": {
+          "name": "Name",
+          "remote_id": "Remote ID",
+          "dim_steps": "Hold bursts from max to min",
+          "tap_frames": "Frames per tap",
+          "hold_frames": "Frames per hold burst",
+          "send_gap": "Pause between sends",
+          "frequency_mhz": "Carrier frequency",
+          "transmitter_entity_id": "RF transmitter"
+        }
+      }
+    },
+    "error": {
+      "invalid_remote_id": "Enter 2 hex bytes, e.g. 87 2C"
+    },
+    "abort": {
+      "already_configured": "A cabinet with this remote ID already exists"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Tuning",
+        "data": {
+          "dim_steps": "Hold bursts from max to min",
+          "tap_frames": "Frames per tap",
+          "hold_frames": "Frames per hold burst",
+          "send_gap": "Pause between sends",
+          "frequency_mhz": "Carrier frequency"
+        }
+      }
+    }
+  },
+  "services": {
+    "set_assumed_state": {
+      "name": "Set assumed state",
+      "description": "Correct what HA believes the light is doing, without transmitting.",
+      "fields": {
+        "is_on": {
+          "name": "On",
+          "description": "Whether the light is on."
+        },
+        "brightness_pct": {
+          "name": "Brightness",
+          "description": "Current brightness in percent, snapped to the nearest step."
+        },
+        "dim_direction": {
+          "name": "Dim direction",
+          "description": "Direction the next hold will dim."
+        },
+        "toggle_bit": {
+          "name": "Toggle bit",
+          "description": "Toggle bit of the last frame the receiver accepted."
+        }
+      }
+    }
+  }
+}

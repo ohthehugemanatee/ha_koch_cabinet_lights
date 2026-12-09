@@ -1,0 +1,18 @@
+{
+  "domain": "koch_rf_cabinet_lights",
+  "name": "Koch RF Cabinet Lights",
+  "after_dependencies": [
+    "broadlink"
+  ],
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [
+    "radio_frequency"
+  ],
+  "documentation": "https://github.com/OWNER/koch_rf_cabinet_lights",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/OWNER/koch_rf_cabinet_lights/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

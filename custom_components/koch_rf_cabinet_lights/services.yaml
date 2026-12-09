@@ -1,0 +1,23 @@
+set_assumed_state:
+  target:
+    entity:
+      integration: koch_rf_cabinet_lights
+      domain: light
+  fields:
+    is_on:
+      selector:
+        boolean:
+    brightness_pct:
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    dim_direction:
+      selector:
+        select:
+          options: ["up", "down"]
+    toggle_bit:
+      selector:
+        select:
+          options: ["0", "1"]
